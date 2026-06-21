@@ -43,6 +43,14 @@ The operating theory is that Chrome's recent efforts to tighten up things like N
 2. You should be presented with a client cert selection screen, allowing you to choose the one matching client cert
 3. The page should load and then rapidly show `SUCCEEDED` or `FAILED` based on whether this problem exists in your browser
 
+#### Chrome (Failing)
+
+![Chrome Failing](./chrome.png)
+
+#### Safari (Succeeding)
+
+![Safari Succeeding](./safari.png)
+
 ### Cleanup
 
 1. Remove both test certs from your system keychain
