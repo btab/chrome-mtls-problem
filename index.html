@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <title>mTLS Bug Repo</title>
+  </head>
+  <body>
+    <h1>Chromium mTLS WebSocket Test</h1>
+    <p>Status: <span id="status">connecting...</span></p>
+
+    <script>
+      // Connect to the peer subdomain
+      const ws = new WebSocket("wss://bar.example.com");
+
+      const statusEl = document.getElementById("status");
+
+      ws.onopen = () => {
+        statusEl.textContent = "SUCCEEDED";
+        statusEl.style.color = "green";
+      };
+
+      ws.onerror = (err) => {
+        statusEl.textContent = "FAILED (check console & netLog)";
+        statusEl.style.color = "red";
+        console.error("WebSocket Error:", err);
+      };
+    </script>
+  </body>
+</html>
