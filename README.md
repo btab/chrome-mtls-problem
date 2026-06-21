@@ -9,7 +9,7 @@ By contrast, this failure did not happen in Chrome 146 and does not happen in Sa
 Examining the Chrome net log in the failure case reveals a useful signal:
 `-SOCKET_POOL --> net_error = -110 (ERR_SSL_CLIENT_AUTH_CERT_NEEDED)` in the relevant `HTTP_STREAM_JOB` event.
 
-The operating theory is that Chrome's recent efforts to tighten up things like Network Service sandboxing have stripped out code that would have once transparently allowed mTLS connections to peer domains from within the page. Instead, the guess would be that, instead of prompting the user via the OS's cert selection mechanism (supporting increased sandboxing), the connection code is just giving up.
+The operating theory is that Chrome's recent efforts to tighten up things like Network Service sandboxing have stripped out code that would have once transparently allowed mTLS connections to peer domains from within the page. Instead, the guess would be that, rather than prompting the user via the OS's cert selection mechanism (supporting increased sandboxing), the connection code is just giving up.
 
 ## Contents
 
@@ -34,7 +34,7 @@ The operating theory is that Chrome's recent efforts to tighten up things like N
 
 ### Override DNS
 
-1. Configure local DNS overrids so that `foo.example.com` and `bar.example.com` point to `127.0.0.1`
+1. Configure local DNS overrides so that `foo.example.com` and `bar.example.com` point to `127.0.0.1`
    - **MacOS**: add both entries to `/etc/hosts`, nudge DNS service with `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`
 
 ### Open Client In Browser
@@ -54,4 +54,4 @@ The operating theory is that Chrome's recent efforts to tighten up things like N
 ### Cleanup
 
 1. Remove both test certs from your system keychain
-2. Remove the overrids from your local DNS configuration
+2. Remove the overrides from your local DNS configuration
